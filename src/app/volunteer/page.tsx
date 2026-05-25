@@ -32,28 +32,41 @@ const opportunities = [
     location: "Nationwide",
     date: "Every Weekend",
     icon: HeartHandshake,
+    selectValue: "Food Distribution (SEVA)",
   },
   {
     title: "Project PRAKRITI - Plantation Drive",
     location: "Multiple Cities",
     date: "Monthly",
     icon: Calendar,
+    selectValue: "Environment (PRAKRITI)",
   },
   {
     title: "Project BACHPANSHALA - Teaching",
     location: "Local Centers",
     date: "Flexible",
     icon: Users,
+    selectValue: "Education (BACHPANSHALA)",
   },
 ];
 
 export default function VolunteerPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [selectedInterest, setSelectedInterest] = useState("Food Distribution (SEVA)");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
     setTimeout(() => setSubmitted(false), 5000);
+  };
+
+  const handleApplyClick = (e: React.MouseEvent, selectValue: string) => {
+    e.preventDefault();
+    setSelectedInterest(selectValue);
+    const element = document.getElementById("register");
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
   return (
@@ -75,9 +88,12 @@ export default function VolunteerPage() {
             Join our nationwide network of changemakers. Step in, stand out, and create a lasting impact on society.
           </p>
           <div className="mt-8 flex justify-center">
-            <Link href="#register" className="py-4 px-8 bg-accent text-primary font-bold rounded-full hover:scale-105 transition-transform">
+            <button 
+              onClick={(e) => handleApplyClick(e, selectedInterest)}
+              className="py-4 px-8 bg-accent text-primary font-bold rounded-full hover:scale-105 transition-transform"
+            >
               Join Us Now
-            </Link>
+            </button>
           </div>
         </motion.div>
 
@@ -138,9 +154,12 @@ export default function VolunteerPage() {
                     <p className="flex items-center gap-2"><MapPin size={16} className="text-accent" /> {opp.location}</p>
                     <p className="flex items-center gap-2"><Calendar size={16} className="text-pink-400" /> {opp.date}</p>
                   </div>
-                  <Link href="#register" className="text-accent font-bold text-sm tracking-widest uppercase flex items-center group-hover:translate-x-2 transition-transform">
+                  <button 
+                    onClick={(e) => handleApplyClick(e, opp.selectValue)} 
+                    className="text-accent font-bold text-sm tracking-widest uppercase flex items-center group-hover:translate-x-2 transition-transform"
+                  >
                     Apply Now <ArrowRight className="w-4 h-4 ml-2" />
-                  </Link>
+                  </button>
                 </div>
               </motion.div>
             ))}
@@ -200,12 +219,16 @@ export default function VolunteerPage() {
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-400 mb-2">Area of Interest</label>
-                    <select className="w-full bg-[#0d1b2a] border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors">
-                      <option>Food Distribution (SEVA)</option>
-                      <option>Education (BACHPANSHALA)</option>
-                      <option>Animal Welfare (JEEV)</option>
-                      <option>Environment (PRAKRITI)</option>
-                      <option>Women Empowerment (UDAAN)</option>
+                    <select 
+                      value={selectedInterest}
+                      onChange={(e) => setSelectedInterest(e.target.value)}
+                      className="w-full bg-[#0d1b2a] border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors"
+                    >
+                      <option value="Food Distribution (SEVA)">Food Distribution (SEVA)</option>
+                      <option value="Education (BACHPANSHALA)">Education (BACHPANSHALA)</option>
+                      <option value="Animal Welfare (JEEV)">Animal Welfare (JEEV)</option>
+                      <option value="Environment (PRAKRITI)">Environment (PRAKRITI)</option>
+                      <option value="Women Empowerment (UDAAN)">Women Empowerment (UDAAN)</option>
                     </select>
                   </div>
                   <button type="submit" className="w-full py-4 bg-accent text-primary font-bold rounded-xl text-lg hover:scale-[1.02] transition-transform mt-4">
